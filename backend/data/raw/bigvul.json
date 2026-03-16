@@ -1,0 +1,56 @@
+[
+  {
+    "id": "bigvul_001",
+    "func": "void copy_data(char *dest, char *src) {\n    strcpy(dest, src);\n}",
+    "target": 1,
+    "lang": "C",
+    "cwe": "CWE-120",
+    "severity": "high",
+    "description": "Buffer overflow vulnerability due to unsafe strcpy",
+    "project": "example_project",
+    "commit_id": "abc123",
+    "file_name": "buffer.c"
+  },
+  {
+    "id": "bigvul_002",
+    "func": "void safe_copy(char *dest, char *src, size_t size) {\n    strncpy(dest, src, size - 1);\n    dest[size - 1] = '\\0';\n}",
+    "target": 0,
+    "lang": "C",
+    "project": "example_project",
+    "commit_id": "def456",
+    "file_name": "safe_buffer.c"
+  },
+  {
+    "id": "bigvul_003",
+    "func": "void execute_command(char *user_input) {\n    char cmd[256];\n    sprintf(cmd, \"ls %s\", user_input);\n    system(cmd);\n}",
+    "target": 1,
+    "lang": "C",
+    "cwe": "CWE-78",
+    "severity": "critical",
+    "description": "Command injection vulnerability",
+    "project": "example_project",
+    "commit_id": "ghi789",
+    "file_name": "exec.c"
+  },
+  {
+    "id": "bigvul_004",
+    "func": "int add_numbers(int a, int b) {\n    return a + b;\n}",
+    "target": 0,
+    "lang": "C",
+    "project": "example_project",
+    "commit_id": "jkl012",
+    "file_name": "math.c"
+  },
+  {
+    "id": "bigvul_005",
+    "func": "void* allocate_memory(size_t size) {\n    void *ptr = malloc(size);\n    if (ptr == NULL) {\n        return NULL;\n    }\n    return ptr;\n}",
+    "target": 1,
+    "lang": "C",
+    "cwe": "CWE-401",
+    "severity": "medium",
+    "description": "Memory leak - allocated memory never freed",
+    "project": "example_project",
+    "commit_id": "mno345",
+    "file_name": "memory.c"
+  }
+]
